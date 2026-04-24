@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy:      #0A1628;
+  --navy-mid:  #0F2240;
+  --navy-soft: #1A3358;
+  --gold:      #B8965A;
+  --gold-light:#D4AF78;
+  --gold-pale: #F0E6D0;
+  --cream:     #FAF8F4;
+  --cream-dark:#F0EDE6;
+  --ink:       #1A1A1A;
+  --muted:     #6B6B6B;
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* Hero animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+.anim-1 { opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.2s forwards; }
+.anim-2 { opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.35s forwards; }
+.anim-3 { opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.5s forwards; }
+.anim-4 { opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.65s forwards; }
+.anim-5 { opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.8s forwards; }
+
+/* Dot grid */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Service cards */
+.service-card {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 2.75rem 2.25rem;
+  border: 1px solid rgba(184,150,90,0.15);
+  height: 100%;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s;
+  position: relative;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 80px rgba(10,22,40,0.1);
+  border-color: rgba(184,150,90,0.4);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Why feature rows */
+.why-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(184,150,90,0.12);
+  transition: background 0.2s, border-color 0.2s;
 }
+.why-feature:hover {
+  background: rgba(184,150,90,0.06);
+  border-color: rgba(184,150,90,0.3);
+}
+
+/* Specialty cards */
+.specialty-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(184,150,90,0.15);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s;
+}
+.specialty-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 80px rgba(10,22,40,0.1);
+  border-color: rgba(184,150,90,0.4);
+}
+
+/* Area chips */
+.area-chip {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--cream-dark);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--navy-mid);
+  text-align: center;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  cursor: default;
+  letter-spacing: 0.03em;
+}
+.area-chip:hover {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
